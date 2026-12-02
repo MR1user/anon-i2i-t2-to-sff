@@ -128,6 +128,12 @@ subset is augmented once with a fixed seed and then kept frozen. The best checkp
 is saved as `best.pth`, the last as `final.pth`; both are plain `state_dict` files
 usable with `infer.py --weights`.
 
+Both pretrained models started from the same initial weights, `unet_init.pth`
+(PyTorch default initialisation, no pretrained weights; download from Hugging Face,
+see [`weights/README.md`](weights/README.md)). To retrain from exactly these weights,
+add `--init_weights weights/unet_init.pth` to the commands above; without this
+argument, the network is initialised randomly.
+
 ### Smoke test without real data
 
 ```bash
